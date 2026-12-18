@@ -371,53 +371,48 @@ export const TECH_GROUPS: readonly TechGroup[] = [
 
 /* ── Modelos de trabajo ─────────────────────────────────────────────────── */
 
+/** Puntos de partida, no paquetes: el acuerdo final se arma en cada proyecto. */
 export interface Plan {
   readonly id: string;
   readonly name: string;
   readonly description: string;
   readonly includes: readonly string[];
   readonly cta: string;
-  readonly highlighted?: boolean;
 }
 
 export const PLANS: readonly Plan[] = [
   {
-    id: 'proyecto',
-    name: 'Proyecto cerrado',
-    description: 'Sabes qué necesitas y quieres una fecha y un alcance en firme.',
+    id: 'nuevo',
+    name: 'Construir algo nuevo',
+    description: 'Tienes una idea o un proceso que todavía no existe en software.',
     includes: [
-      'Alcance y entregables definidos',
-      'Diseño UI/UX incluido',
-      'Entrega por hitos quincenales',
-      '30 días de garantía',
+      'Definimos juntos la primera versión',
+      'Prototipo antes de programar',
+      'Alcance y plazo por escrito',
     ],
-    cta: 'Cotizar proyecto',
+    cta: 'Contar mi idea',
   },
   {
-    id: 'equipo',
-    name: 'Equipo dedicado',
-    description: 'Necesitas capacidad continua y prioridades que cambian cada sprint.',
+    id: 'mejorar',
+    name: 'Mejorar lo que ya tienes',
+    description: 'Tu sistema funciona, pero le falta algo o se quedó corto.',
     includes: [
-      'Squad de 2 a 5 personas',
-      'Sprints de 2 semanas',
-      'Canal directo de comunicación',
-      'Reporte de avance semanal',
-      'Sin permanencia mínima',
+      'Revisión del código y la infraestructura',
+      'Cambios por etapas, por prioridad',
+      'Funciones nuevas e integraciones',
     ],
-    cta: 'Armar equipo',
-    highlighted: true,
+    cta: 'Revisar mi sistema',
   },
   {
-    id: 'producto',
-    name: 'Producto conjunto',
-    description: 'Tienes la idea y el mercado; nosotros ponemos el producto en la nube.',
+    id: 'acompanamiento',
+    name: 'Acompañamiento continuo',
+    description: 'Ya está en uso y necesitas a alguien que lo mantenga y lo haga crecer.',
     includes: [
-      'Descubrimiento y validación',
-      'MVP en 8 a 12 semanas',
-      'Infraestructura y operación',
-      'Modelo de participación',
+      'Correcciones y actualizaciones',
+      'Prioridades que puedes ir cambiando',
+      'Dedicación acordada contigo',
     ],
-    cta: 'Platicar la idea',
+    cta: 'Platicar el soporte',
   },
 ];
 
@@ -428,7 +423,6 @@ export interface ProcessStep {
   readonly step: string;
   readonly title: string;
   readonly description: string;
-  readonly duration: string;
   readonly deliverables: readonly string[];
   readonly icon: IconName;
 }
@@ -440,8 +434,7 @@ export const PROCESS: readonly ProcessStep[] = [
     title: 'Descubrimiento',
     description:
       'Entendemos el negocio antes que el software. Salimos con el problema bien definido y el alcance acotado.',
-    duration: '1 semana',
-    deliverables: ['Mapa de procesos', 'Alcance y riesgos', 'Estimación'],
+    deliverables: ['Mapa de procesos', 'Alcance y riesgos', 'Estimación y plazo'],
     icon: 'compass',
   },
   {
@@ -450,7 +443,6 @@ export const PROCESS: readonly ProcessStep[] = [
     title: 'Diseño',
     description:
       'Arquitectura y UI se deciden juntas. Prototipamos las pantallas críticas para validarlas antes de escribir código de producción.',
-    duration: '1 a 3 semanas',
     deliverables: ['Prototipo navegable', 'Design system', 'Arquitectura técnica'],
     icon: 'pen',
   },
@@ -460,7 +452,6 @@ export const PROCESS: readonly ProcessStep[] = [
     title: 'Desarrollo',
     description:
       'Arranca cuando el alcance y el prototipo de las dos etapas anteriores están aprobados, no antes. Sprints de dos semanas con demo al final de cada uno: ves el avance real, no un porcentaje.',
-    duration: '4 a 16 semanas',
     deliverables: ['Demo quincenal', 'Entorno de pruebas', 'Código en tu repositorio'],
     icon: 'code',
   },
@@ -470,7 +461,6 @@ export const PROCESS: readonly ProcessStep[] = [
     title: 'QA y lanzamiento',
     description:
       'Pruebas, rendimiento, accesibilidad y monitoreo. Publicamos con plan de reversa y acompañamos el primer día en vivo.',
-    duration: '1 a 2 semanas',
     deliverables: ['Suite de pruebas', 'CI/CD', 'Monitoreo y alertas'],
     icon: 'shield',
   },
@@ -479,9 +469,8 @@ export const PROCESS: readonly ProcessStep[] = [
     step: '05',
     title: 'Evolución',
     description:
-      'El lanzamiento es el inicio. Medimos uso, priorizamos con datos y seguimos construyendo lo que sí mueve la aguja.',
-    duration: 'Continuo',
-    deliverables: ['Roadmap trimestral', 'Soporte con SLA', 'Mejoras medidas'],
+      'Si quieres que sigamos, acordamos cuánto tiempo le dedicamos y qué va primero. Las mejoras salen del uso real, no de una lista fija.',
+    deliverables: ['Soporte acordado', 'Lista de prioridades', 'Mejoras medidas'],
     icon: 'chart',
   },
 ];
@@ -697,14 +686,19 @@ export interface Faq {
 
 export const FAQS: readonly Faq[] = [
   {
+    question: '¿Cuántos proyectos toman a la vez?',
+    answer:
+      'Pocos. Somos un equipo pequeño y preferimos atender bien lo que ya aceptamos. Si en este momento no tenemos espacio, te lo decimos desde la primera llamada y vemos contigo cuándo podríamos empezar.',
+  },
+  {
     question: '¿Cuánto cuesta desarrollar mi proyecto?',
     answer:
-      'Depende del alcance, y preferimos no inventarte una cifra antes de entenderlo. En la primera llamada acotamos el problema y en menos de una semana recibes una estimación por rangos, con los supuestos escritos para que sepas qué la mueve hacia arriba o hacia abajo.',
+      'Depende del alcance, y preferimos no inventarte una cifra antes de entenderlo. Primero platicamos el problema; después recibes una estimación por rangos, con los supuestos escritos para que sepas qué la sube o la baja.',
   },
   {
     question: '¿Cuánto tarda un proyecto típico?',
     answer:
-      'Los plazos se cuentan desde que el plan está cerrado, no desde la primera llamada. Antes van el descubrimiento y el diseño —de una a cuatro semanas— donde dejamos por escrito qué se va a construir; hasta que las dos partes estamos de acuerdo en eso no se escribe código de producción, porque programar sobre un alcance a medio entender es lo que hace que los proyectos se dupliquen. Con el plan cerrado: un chatbot puede estar operando en 3 o 4 semanas, un MVP de SaaS toma entre 8 y 12, y una app Android publicada en Google Play, entre 10 y 16. Dentro de esa ventana trabajamos en sprints de dos semanas con demo al final de cada uno, así que ves avance real desde la semana dos.',
+      'Depende de lo que haya que construir y de los proyectos que tengamos en curso, por eso no publicamos plazos. Primero definimos el alcance contigo y te damos una fecha por escrito. Durante el desarrollo ves una demo cada dos semanas.',
   },
   {
     question: '¿Hacen apps para iOS también?',
@@ -714,7 +708,7 @@ export const FAQS: readonly Faq[] = [
   {
     question: '¿Con qué información se entrena el chatbot?',
     answer:
-      'Con la tuya: catálogo, precios, políticas, preguntas frecuentes y los documentos que nos compartas. El bot responde sobre esa base, no inventa, y cuando no sabe algo pasa la conversación a una persona de tu equipo.',
+      'Con la tuya: catálogo, precios, políticas, preguntas frecuentes y los documentos que nos compartas. Lo limitamos a esa información y lo probamos contigo antes de publicarlo. Como cualquier IA puede equivocarse, así que definimos juntos cuándo pasa la conversación a una persona de tu equipo.',
   },
   {
     question: '¿El código es mío?',
@@ -724,22 +718,22 @@ export const FAQS: readonly Faq[] = [
   {
     question: '¿Qué pasa después del lanzamiento?',
     answer:
-      'Ofrecemos soporte con SLA y un roadmap trimestral. Los primeros 30 días posteriores al lanzamiento están cubiertos por garantía: cualquier defecto del alcance entregado se corrige sin costo.',
+      'Durante 30 días corregimos sin costo cualquier defecto de lo entregado. Si después quieres mantenimiento o mejoras, acordamos contigo el alcance y la dedicación. No ofrecemos guardias de 24 horas: si tu operación las necesita, lo hablamos desde el principio.',
   },
   {
     question: '¿Pueden hacerse cargo de un proyecto ya empezado?',
     answer:
-      'Sí. Empezamos con una auditoría de código e infraestructura de una semana, y de ahí sale un plan honesto: continuar, refactorizar por partes o reescribir. Te decimos cuál conviene aunque no sea la opción más grande.',
+      'Depende del proyecto. Primero revisamos el código, la infraestructura y la tecnología. Con eso te decimos si podemos tomarlo y si conviene continuar, corregir por partes o reescribir.',
   },
   {
     question: '¿Cómo manejan la seguridad y los datos?',
     answer:
-      'Cifrado en tránsito y en reposo, control de acceso por roles, respaldos automáticos y bitácora auditable. Firmamos NDA antes de ver cualquier información sensible.',
+      'Cada quien accede solo a lo que necesita, la información viaja cifrada y las medidas adicionales, como respaldos o bitácoras, se definen según los datos que maneje tu proyecto. Podemos firmar un acuerdo de confidencialidad antes de ver información sensible.',
   },
   {
     question: '¿Dónde están ubicados?',
     answer:
-      'Somos un equipo remoto en LATAM y trabajamos en horario GMT-6, con traslape completo con América. Nos reunimos por video y respondemos por el canal que prefieras.',
+      'Somos un equipo remoto en LATAM y trabajamos de lunes a viernes, de 9:00 a 19:00 (GMT-6). Nos reunimos por videollamada.',
   },
 ];
 

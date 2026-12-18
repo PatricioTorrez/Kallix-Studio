@@ -3,23 +3,14 @@
     <kx-section-header
       align="center"
       eyebrow="Modelos de trabajo"
-      lede="Tres formas de colaborar. Elegimos juntos la que se ajusta a tu momento y de ahí sale la propuesta, con el alcance y la inversión por escrito."
+      lede="Cada proyecto es distinto, así que no vendemos paquetes. Estos son tres puntos de partida: se pueden combinar, y el acuerdo puede cambiar si cambia lo que necesitas."
     >
       <h2 class="h2">Cómo <span class="gradient-text">trabajamos juntos</span>.</h2>
     </kx-section-header>
 
     <ul class="grid">
       @for (plan of plans; track plan.id) {
-        <li
-          class="plan card card--glass"
-          [class.is-highlighted]="plan.highlighted"
-          kxReveal="up"
-          [kxRevealDelay]="$index * 70"
-        >
-          @if (plan.highlighted) {
-            <span class="ribbon mono">Recomendado</span>
-          }
-
+        <li class="plan card card--glass" kxReveal="up" [kxRevealDelay]="$index * 70">
           <header class="plan-head">
             <h3 class="h3">{{ plan.name }}</h3>
             <p class="desc">{{ plan.description }}</p>
@@ -34,12 +25,7 @@
             }
           </ul>
 
-          <a
-            class="btn"
-            [class.btn--primary]="plan.highlighted"
-            [class.btn--secondary]="!plan.highlighted"
-            href="#contacto"
-          >
+          <a class="btn btn--secondary" href="#contacto">
             {{ plan.cta }}
             <kx-icon class="btn__arrow" name="arrowRight" [size]="16" />
           </a>
@@ -48,8 +34,8 @@
     </ul>
 
     <p class="note" kxReveal="up">
-      Todos los modelos incluyen diseño UI/UX, código en tu repositorio y 30 días de garantía sobre
-      lo entregado.
+      En todos los casos: código en tu repositorio, una demo cada dos semanas durante el desarrollo
+      y 30 días de garantía sobre lo entregado.
     </p>
   </div>
 </section>

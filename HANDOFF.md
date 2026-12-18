@@ -1,7 +1,7 @@
 # KALLIX — Landing Page
 
 Documento de continuidad. Todo lo necesario para retomar el proyecto sin volver a
-deducir decisiones. Última actualización: **2026-11-26**.
+deducir decisiones. Última actualización: **2026-12-18**.
 
 > **La marca pasó de «Kallix Studio» a «KALLIX»** el 2026-08-11, en versalitas en
 > todas partes. El logotipo ya no es pixel art: `logo.ts` lleva el isotipo oficial
@@ -17,6 +17,21 @@ Landing page completa y funcional. Build de producción sin warnings, pruebas en
 **La página ofrece tres cosas y solo tres:** sistemas SaaS, apps móviles Android y
 chatbots para negocios. Todo el contenido inventado (portafolio, testimonios,
 clientes, productos propios, estadísticas) se eliminó el 2026-08-07; ver §7.
+
+### Cambios del 2026-12-18 — contenido a la medida de cinco personas
+
+La página prometía más de lo que cinco personas pueden sostener. Lo eligió Patricio:
+
+- **«Cinco» se dice una vez en `estudio`**, no en los titulares ni en «Equipo»
+  (el carrusel ya enseña a los cinco).
+- Pregunta nueva: «¿Cuántos proyectos toman a la vez?».
+- **Modelos de trabajo son puntos de partida, no paquetes:** construir algo nuevo,
+  mejorar lo que ya tienes y acompañamiento continuo. Fuera el «squad», el MVP en
+  semanas, el modelo de participación y el sello «Recomendado» (`Plan.highlighted`).
+- **Compromisos que se quedan:** demo cada dos semanas y 30 días de garantía.
+  **Fuera:** respuesta en 24 h, soporte con SLA, roadmap trimestral y todos los
+  plazos en semanas (`ProcessStep.duration` ya no existe). No los repongas sin
+  preguntar.
 
 ### Cambios del 2026-11-26 — enlace de Games y entrada del texto en carruseles
 
@@ -787,8 +802,8 @@ También se quitaron `Plan.price` y `Plan.unit` (los modelos siguen, sin cifras)
 la respuesta del FAQ que prometía «desde 4,900 USD».
 
 **Lo que queda es verificable:** el equipo, los servicios, el proceso, el stack y
-los compromisos (plazos por tipo de proyecto, 30 días de garantía, código en tu
-repositorio, respuesta en menos de 24 h). Si algún compromiso no se puede
+los compromisos (demo cada dos semanas, 30 días de garantía, código en tu
+repositorio). Si algún compromiso no se puede
 sostener, se edita en `kallix.data.ts` y desaparece de toda la página.
 
 **Consecuencia:** el sitio ya no tiene prueba social. Cuando haya trabajo real

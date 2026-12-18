@@ -87,17 +87,6 @@
   margin-right: auto;
 }
 
-.duration {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.25rem 0.6rem;
-  border: 1px solid var(--stroke);
-  border-radius: var(--r-pill);
-  color: var(--text-dim);
-  font-size: 0.72rem;
-}
-
 .desc {
   max-width: 62ch;
   font-size: 0.95rem;

@@ -43,7 +43,7 @@ export class About {
     {
       icon: 'shield',
       title: 'Continuidad',
-      text: 'Seguimos después del lanzamiento. El software que nadie mantiene se vuelve un pasivo en seis meses.',
+      text: 'Podemos seguir contigo después del lanzamiento, con un soporte acordado según lo que necesite tu proyecto.',
     },
   ];
 }

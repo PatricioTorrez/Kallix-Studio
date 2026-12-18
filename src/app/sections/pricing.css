@@ -21,35 +21,10 @@
     box-shadow var(--d-slow) ease;
 }
 
-.is-highlighted {
-  border-color: rgba(231, 168, 78, 0.4);
-  background: linear-gradient(170deg, rgba(231, 168, 78, 0.12), rgba(var(--veil), 0.03));
-  box-shadow: 0 26px 60px -40px rgba(231, 168, 78, 0.8);
-}
-
-.ribbon {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
-  padding: 0.25rem 0.6rem;
-  border-radius: var(--r-pill);
-  background: var(--accent-fill);
-  color: var(--accent-ink);
-  font-size: 0.66rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 .plan-head {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-}
-
-/* Hueco para el sello, solo donde hay sello y solo en el título: antes lo
-   reservaban las tres tarjetas y la descripción salía en columnas de 100 px. */
-.is-highlighted .plan-head .h3 {
-  padding-right: 6.5rem;
 }
 
 .desc {
@@ -81,10 +56,6 @@
   color: var(--accent-cool);
 }
 
-.is-highlighted .includes kx-icon {
-  color: var(--accent);
-}
-
 .plan .btn {
   width: 100%;
   margin-top: 0.5rem;
@@ -102,10 +73,6 @@
     transform: translate3d(0, -4px, 0);
     border-color: var(--stroke-strong);
     box-shadow: var(--shadow-md);
-  }
-
-  .is-highlighted:hover {
-    border-color: rgba(231, 168, 78, 0.55);
   }
 }
 
